@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hari Kartini 2026</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #ffe6f0, #ffffff);
+    scroll-behavior: smooth;
+}
+
+header {
+    height: 100vh;
+    background: url('kartini.webp') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+}
+
+.hero {
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: 60px;
+    margin: 0;
+}
+
+.date {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+section {
+    padding: 60px;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    margin: 20px auto;
+    width: 80%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* FOTO */
+.kartini {
+    width: 220px;
+    border-radius: 20px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.kartini:hover {
+    transform: scale(1.1) rotate(2deg);
+}
+
+.quote {
+    font-size: 24px;
+    font-style: italic;
+    color: #d63384;
+    margin-top: 20px;
+}
+
+footer {
+    background: #d63384;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="hero">
+        <h1 id="typing"></h1>
+        <div class="date">Selasa, 21 April 2026</div>
+    </div>
+</header>
+
+<section>
+
+    <div class="card fade">
+        <h2>👩‍🎓 Tentang Kartini</h2>
+
+        <!-- FOTO PALING AMAN -->
+        <picture>
+            <source srcset="kartini.webp" type="image/webp">
+            <img src="kartini.jpg" class="kartini" alt="Foto Kartini">
+        </picture>
+
+        <p>
+            R.A. Kartini adalah pahlawan nasional Indonesia yang dikenal sebagai pelopor emansipasi wanita.
+            Ia memperjuangkan hak perempuan untuk mendapatkan pendidikan dan kesetaraan.
+        </p>
+    </div>
+
+    <div class="card fade">
+        <h2>📖 Sejarah Singkat</h2>
+        <p>
+            Kartini lahir pada 21 April 1879 di Jepara. Melalui surat-suratnya yang kemudian dibukukan,
+            ia menyuarakan pentingnya pendidikan bagi perempuan Indonesia.
+        </p>
+    </div>
+
+    <div class="card fade">
+        <h2>💬 Quotes</h2>
+        <p class="quote">
+            "Kartini mengajarkan bahwa pendidikan adalah kunci menuju kebebasan dan masa depan yang lebih cerah."
+        </p>
+    </div>
+
+</section>
+
+<footer>
+    Dibuat oleh <b>M. RAFIF BAIHAKKI</b> - SMKN 24 JAKARTA
+</footer>
+
+<script>
+/* Typing Effect */
+const text = "Selamat Hari Kartini";
+let i = 0;
+
+function typing() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 80);
+    }
+}
+typing();
+
+/* Fade In */
+const faders = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+    faders.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+            el.style.opacity = 1;
+            el.style.transform = "translateY(0)";
+        }
+    });
+});
+
+faders.forEach(el => {
+    el.style.opacity = 0;
+    el.style.transform = "translateY(50px)";
+    el.style.transition = "1s";
+});
+
+/* Parallax */
+window.addEventListener("scroll", function() {
+    document.querySelector("header").style.backgroundPositionY =
+    window.scrollY * 0.5 + "px";
+});
+</script>
+
+</body>
+</html>
